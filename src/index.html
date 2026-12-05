@@ -3,10 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>burger</title>
+    <title>Generation Burger — бургери, які ти запам'ятаєш</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <header>
+  <div class="wrap bar">
+    <a href="#top" class="logo">GENERATION BURGER</a>
+    <nav>
+      <a href="#menu">Меню</a>
+      <a href="#about">Про нас</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+    <button class="cart" id="cart" aria-label="Кошик">Замовлення <b id="count">0</b></button>
+  </div>
+</header>
+
+    <main id="top">
+    <div class="wrap hero">
+        <div>
+        <h1>Generation <span>Burger</span></h1>
+        <p class="lead">Соковита яловичина, булочки з нашої пекарні й соуси, які ми варимо щоранку. Доставляємо за 40 хвилин.</p>
+        <a class="btn" href="#menu">Обрати бургер</a><a class="btn alt" href="#contacts">Як нас знайти</a>
+        </div>
+        <div class="burger" role="img" aria-label="Ілюстрація бургера">
+        <i class="top"></i><i class="lettuce"></i><i class="tomato"></i><i class="cheese"></i><i class="patty"></i><i class="bottom"></i>
+        </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+        <div>Свіжа яловичина &nbsp;✦&nbsp; Власна пекарня &nbsp;✦&nbsp; Доставка 40 хв &nbsp;✦&nbsp; Соуси щодня &nbsp;✦&nbsp; Свіжа яловичина &nbsp;✦&nbsp; Власна пекарня &nbsp;✦&nbsp; Доставка 40 хв &nbsp;✦&nbsp; Соуси щодня &nbsp;✦&nbsp;</div>
+    </div>
+
+    <section id="menu">
+        <div class="wrap">
+        <h2>Меню</h2>
+        <p class="sub">Усі бургери подаємо з картоплею фрі та фірмовим соусом. Натисни «Додати», щоб скласти замовлення.</p>
+        <div class="tabs" id="tabs">
+            <button class="tab" data-f="all" aria-pressed="true">Усе</button>
+            <button class="tab" data-f="beef" aria-pressed="false">Яловичина</button>
+            <button class="tab" data-f="chicken" aria-pressed="false">Курка</button>
+            <button class="tab" data-f="veg" aria-pressed="false">Вегетаріанські</button>
+            <button class="tab" data-f="side" aria-pressed="false">Закуски</button>
+        </div>
+        <div class="grid" id="grid"></div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div class="wrap">
+        <div>
+            <h2>Просто добре зроблений бургер</h2>
+            <p>Ми відкрились у 2019 році з однією плитою і чіткою ідеєю: м'ясо мелемо щодня, булочки печемо зранку, нічого не заморожуємо. Так і працюємо досі.</p>
+        </div>
+        <div class="stats">
+            <div class="stat"><b>180 г</b>свіжої яловичини в кожному патті</div>
+            <div class="stat"><b>40 хв</b>середній час доставки по місту</div>
+            <div class="stat"><b>12</b>соусів власного приготування</div>
+        </div>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <div class="wrap">
+        <h2>Контакти</h2>
+        <p class="sub">Приходь у гості або залиш повідомлення — відповімо протягом години.</p>
+        <div class="contacts">
+            <div class="box">
+            <h3>Де ми</h3>
+            <dl>
+                <dt>Адреса</dt><dd>вул. Соборна, 12</dd>
+                <dt>Телефон</dt><dd><a href="tel:+380000000000">+38 (000) 000-00-00</a></dd>
+                <dt>Пн–Чт</dt><dd>11:00–22:00</dd>
+                <dt>Пт–Нд</dt><dd>11:00–00:00</dd>
+            </dl>
+            </div>
+            <div class="box">
+            <h3>Написати нам</h3>
+            <form id="form">
+                <input type="text" name="name" placeholder="Ім'я" required aria-label="Ім'я">
+                <input type="tel" name="phone" placeholder="Телефон" required aria-label="Телефон">
+                <textarea name="msg" placeholder="Повідомлення" aria-label="Повідомлення"></textarea>
+                <button class="btn" type="submit">Надіслати</button>
+                <p class="ok" id="ok" role="status"></p>
+            </form>
+            </div>
+        </div>
+        </div>
+    </section>
+    </main>
+
+    <footer>
+    <div class="wrap"><span>© 2026 Generation Burger</span><span>Щодня з 11:00</span></div>
+    </footer>
 
 
     <script src="script.js"></script>
