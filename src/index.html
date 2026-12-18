@@ -1,234 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generation Burger — бургери, які ти запам'ятаєш</title>
-    <link rel="stylesheet" href="style.css">
-<title>Generation Burger — бургери, які ти запам'ятаєш</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор бургерів</title>
+  <meta name="description" content="Обери інгредієнти й отримай згенероване зображення свого бургера.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Unbounded:wght@600;800&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-  <div class="wrap bar">
-    <a href="#top" class="logo">GENERATION BURGER</a>
-    <nav>
-      <a href="#menu">Меню</a>
-      <a href="#about">Про нас</a>
-      <a href="#contacts">Контакти</a>
-    </nav>
-    <button class="cart" id="cart" aria-label="Кошик">Замовлення <b id="count">0</b></button>
-  </div>
-</header>
+  <header class="top">
+    <h1>Склади свій бургер</h1>
+    <p>Обери інгредієнти, а штучний інтелект намалює, що вийшло.</p>
+  </header>
 
-    <main id="top">
-    <div class="wrap hero">
-        <div>
-        <h1>Generation <span>Burger</span></h1>
-        <p class="lead">Соковита яловичина, булочки з нашої пекарні й соуси, які ми варимо щоранку. Доставляємо за 40 хвилин.</p>
-        <a class="btn" href="#menu">Обрати бургер</a><a class="btn alt" href="#contacts">Як нас знайти</a>
-        </div>
-        <div class="burger" role="img" aria-label="Ілюстрація бургера">
-        <i class="top"></i><i class="lettuce"></i><i class="tomato"></i><i class="cheese"></i><i class="patty"></i><i class="bottom"></i>
-        </div>
-    </div>
+  <main class="layout">
+    <form id="builder" class="builder" autocomplete="off">
+      <div id="groups"></div>
 
-    <div class="ticker" aria-hidden="true">
-        <div>Свіжа яловичина &nbsp;✦&nbsp; Власна пекарня &nbsp;✦&nbsp; Доставка 40 хв &nbsp;✦&nbsp; Соуси щодня &nbsp;✦&nbsp; Свіжа яловичина &nbsp;✦&nbsp; Власна пекарня &nbsp;✦&nbsp; Доставка 40 хв &nbsp;✦&nbsp; Соуси щодня &nbsp;✦&nbsp;</div>
-    </div>
+      <div class="actions">
+        <button type="submit" id="generate" class="btn btn-main">Згенерувати бургер</button>
+        <button type="button" id="random" class="btn btn-ghost">Випадковий бургер</button>
+      </div>
+    </form>
 
-    <section id="menu">
-        <div class="wrap">
-        <h2>Меню</h2>
-        <p class="sub">Усі бургери подаємо з картоплею фрі та фірмовим соусом. Натисни «Додати», щоб скласти замовлення.</p>
-        <div class="tabs" id="tabs">
-            <button class="tab" data-f="all" aria-pressed="true">Усе</button>
-            <button class="tab" data-f="beef" aria-pressed="false">Яловичина</button>
-            <button class="tab" data-f="chicken" aria-pressed="false">Курка</button>
-            <button class="tab" data-f="veg" aria-pressed="false">Вегетаріанські</button>
-            <button class="tab" data-f="side" aria-pressed="false">Закуски</button>
+    <section class="result" aria-labelledby="result-title">
+      <h2 id="result-title">Твій бургер</h2>
+
+      <div id="stage" class="stage" data-state="idle">
+        <p class="stage-idle">Склади бургер і натисни «Згенерувати бургер».</p>
+
+        <div class="stage-loading" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <p>Бургер на грилі. Зазвичай це займає 10–20 секунд.</p>
         </div>
-        <div class="grid" id="grid"></div>
+
+        <img id="burger-img" class="stage-img" alt="" width="768" height="768">
+
+        <div class="stage-error" role="alert">
+          <p>Не вдалося отримати зображення. Сервіс може бути перевантажений.</p>
+          <button type="button" id="retry" class="btn btn-ghost">Спробувати ще раз</button>
         </div>
+      </div>
+
+      <div class="summary">
+        <h3>У бургері</h3>
+        <p id="summary" aria-live="polite"></p>
+      </div>
     </section>
+  </main>
 
-    <section class="about" id="about">
-        <div class="wrap">
-        <div>
-            <h2>Просто добре зроблений бургер</h2>
-            <p>Ми відкрились у 2019 році з однією плитою і чіткою ідеєю: м'ясо мелемо щодня, булочки печемо зранку, нічого не заморожуємо. Так і працюємо досі.</p>
-        </div>
-        <div class="stats">
-            <div class="stat"><b>180 г</b>свіжої яловичини в кожному патті</div>
-            <div class="stat"><b>40 хв</b>середній час доставки по місту</div>
-            <div class="stat"><b>12</b>соусів власного приготування</div>
-        </div>
-        </div>
-    </section>
+  <footer class="foot">
+    Зображення створює <a href="https://pollinations.ai" target="_blank" rel="noopener">Pollinations.ai</a>
+  </footer>
 
-    <section id="contacts">
-        <div class="wrap">
-        <h2>Контакти</h2>
-        <p class="sub">Приходь у гості або залиш повідомлення — відповімо протягом години.</p>
-        <div class="contacts">
-            <div class="box">
-            <h3>Де ми</h3>
-            <dl>
-                <dt>Адреса</dt><dd>вул. Соборна, 12</dd>
-                <dt>Телефон</dt><dd><a href="tel:+380000000000">+38 (000) 000-00-00</a></dd>
-                <dt>Пн–Чт</dt><dd>11:00–22:00</dd>
-                <dt>Пт–Нд</dt><dd>11:00–00:00</dd>
-            </dl>
-            </div>
-            <div class="box">
-            <h3>Написати нам</h3>
-            <form id="form">
-                <input type="text" name="name" placeholder="Ім'я" required aria-label="Ім'я">
-                <input type="tel" name="phone" placeholder="Телефон" required aria-label="Телефон">
-                <textarea name="msg" placeholder="Повідомлення" aria-label="Повідомлення"></textarea>
-                <button class="btn" type="submit">Надіслати</button>
-                <p class="ok" id="ok" role="status"></p>
-            </form>
-            </div>
-        </div>
-        </div>
-    </section>
-    </main>
-
-    <footer>
-    <div class="wrap"><span>© 2026 Generation Burger</span><span>Щодня з 11:00</span></div>
-    </footer>
-
-<header>
-  <div class="wrap bar">
-    <a href="#top" class="logo">GENERATION BURGER</a>
-    <nav>
-      <a href="#menu">Меню</a>
-      <a href="#about">Про нас</a>
-      <a href="#contacts">Контакти</a>
-    </nav>
-    <button class="cart" id="cart" aria-label="Кошик">Замовлення <b id="count">0</b></button>
-  </div>
-</header>
-
-<main id="top">
-  <div class="wrap hero">
-    <div>
-      <h1>Generation <span>Burger</span></h1>
-      <p class="lead">Соковита яловичина, булочки з нашої пекарні й соуси, які ми варимо щоранку. Доставляємо за 40 хвилин.</p>
-      <a class="btn" href="#menu">Обрати бургер</a><a class="btn alt" href="#contacts">Як нас знайти</a>
-    </div>
-    <div class="burger" role="img" aria-label="Ілюстрація бургера">
-      <i class="top"></i><i class="lettuce"></i><i class="tomato"></i><i class="cheese"></i><i class="patty"></i><i class="bottom"></i>
-    </div>
-  </div>
-
-  <div class="ticker" aria-hidden="true">
-    <div>Свіжа яловичина &nbsp;✦&nbsp; Власна пекарня &nbsp;✦&nbsp; Доставка 40 хв &nbsp;✦&nbsp; Соуси щодня &nbsp;✦&nbsp; Свіжа яловичина &nbsp;✦&nbsp; Власна пекарня &nbsp;✦&nbsp; Доставка 40 хв &nbsp;✦&nbsp; Соуси щодня &nbsp;✦&nbsp;</div>
-  </div>
-
-  <section id="menu">
-    <div class="wrap">
-      <h2>Меню</h2>
-      <p class="sub">Усі бургери подаємо з картоплею фрі та фірмовим соусом. Натисни «Додати», щоб скласти замовлення.</p>
-      <div class="tabs" id="tabs">
-        <button class="tab" data-f="all" aria-pressed="true">Усе</button>
-        <button class="tab" data-f="beef" aria-pressed="false">Яловичина</button>
-        <button class="tab" data-f="chicken" aria-pressed="false">Курка</button>
-        <button class="tab" data-f="veg" aria-pressed="false">Вегетаріанські</button>
-        <button class="tab" data-f="side" aria-pressed="false">Закуски</button>
-      </div>
-      <div class="grid" id="grid"></div>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="wrap">
-      <div>
-        <h2>Просто добре зроблений бургер</h2>
-        <p>Ми відкрились у 2019 році з однією плитою і чіткою ідеєю: м'ясо мелемо щодня, булочки печемо зранку, нічого не заморожуємо. Так і працюємо досі.</p>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>180 г</b>свіжої яловичини в кожному патті</div>
-        <div class="stat"><b>40 хв</b>середній час доставки по місту</div>
-        <div class="stat"><b>12</b>соусів власного приготування</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contacts">
-    <div class="wrap">
-      <h2>Контакти</h2>
-      <p class="sub">Приходь у гості або залиш повідомлення — відповімо протягом години.</p>
-      <div class="contacts">
-        <div class="box">
-          <h3>Де ми</h3>
-          <dl>
-            <dt>Адреса</dt><dd>вул. Соборна, 12</dd>
-            <dt>Телефон</dt><dd><a href="tel:+380000000000">+38 (000) 000-00-00</a></dd>
-            <dt>Пн–Чт</dt><dd>11:00–22:00</dd>
-            <dt>Пт–Нд</dt><dd>11:00–00:00</dd>
-          </dl>
-        </div>
-        <div class="box">
-          <h3>Написати нам</h3>
-          <form id="form">
-            <input type="text" name="name" placeholder="Ім'я" required aria-label="Ім'я">
-            <input type="tel" name="phone" placeholder="Телефон" required aria-label="Телефон">
-            <textarea name="msg" placeholder="Повідомлення" aria-label="Повідомлення"></textarea>
-            <button class="btn" type="submit">Надіслати</button>
-            <p class="ok" id="ok" role="status"></p>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap"><span>© 2026 Generation Burger</span><span>Щодня з 11:00</span></div>
-</footer>
-
-<script>
-const items=[
-  {n:'Класичний',d:'Яловичина 180 г, чедар, салат, томат, маринований огірок, фірмовий соус.',p:189,c:'beef',t:'Хіт',h:1},
-  {n:'Димний BBQ',d:'Яловичина, бекон, цибульні кільця, соус BBQ, копчений чедар.',p:219,c:'beef'},
-  {n:'Подвійний',d:'Два патті по 180 г, подвійний сир, карамелізована цибуля.',p:269,c:'beef',t:'Ситний',h:1},
-  {n:'Хрусткий',d:'Курка в панірувальних сухарях, коулслоу, медово-гірчичний соус.',p:169,c:'chicken'},
-  {n:'Гострий птах',d:'Курка в паніровці, халапеньйо, пепер-джек, соус срірача.',p:179,c:'chicken',t:'Гострий',h:1},
-  {n:'Зелений',d:'Патті з нуту й буряка, авокадо, руккола, йогуртовий соус.',p:175,c:'veg',t:'Veg'},
-  {n:'Картопля фрі',d:'Хрустка, з морською сіллю і соусом на вибір.',p:79,c:'side'},
-  {n:'Цибульні кільця',d:'Золотисті, у пивному клярі, з соусом ранч.',p:89,c:'side'}
-];
-const grid=document.getElementById('grid'),count=document.getElementById('count');
-let n=0,filter='all';
-function render(){
-  grid.innerHTML=items.filter(i=>filter==='all'||i.c===filter).map(i=>`
-    <article class="card">
-      ${i.t?`<span class="tag ${i.h?'hot':''}">${i.t}</span>`:''}
-      <h3>${i.n}</h3><p>${i.d}</p>
-      <div class="row"><span class="price">${i.p} ₴</span><button class="add" data-n="${i.n}">Додати</button></div>
-    </article>`).join('');
-}
-grid.addEventListener('click',e=>{
-  const b=e.target.closest('.add'); if(!b) return;
-  count.textContent=++n; b.textContent='Додано ✓';
-  setTimeout(()=>b.textContent='Додати',900);
-});
-document.getElementById('tabs').addEventListener('click',e=>{
-  const t=e.target.closest('.tab'); if(!t) return;
-  filter=t.dataset.f;
-  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===t));
-  render();
-});
-document.getElementById('form').addEventListener('submit',e=>{
-  e.preventDefault();
-  document.getElementById('ok').textContent="Дякуємо! Ми зв’яжемося з вами найближчим часом.";
-  e.target.reset();
-});
-render();
-
-
-
-    <script src="script.js"></script>
-</body> 
+  <script src="ingredients.js"></script>
+  <script src="script.js"></script>
+</body>
 </html>
