@@ -1,14 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>burger</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор бургерів</title>
+  <meta name="description" content="Обери інгредієнти й отримай згенероване зображення свого бургера.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&family=Unbounded:wght@600;800&display=swap&subset=cyrillic" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="top">
+    <h1>Склади свій бургер</h1>
+    <p>Обери інгредієнти, а штучний інтелект намалює, що вийшло.</p>
+  </header>
 
+  <main class="layout">
+    <form id="builder" class="builder" autocomplete="off">
+      <div id="groups"></div>
 
-    <script src="script.js"></script>
-</body> 
+      <div class="actions">
+        <button type="submit" id="generate" class="btn btn-main">Згенерувати бургер</button>
+        <button type="button" id="random" class="btn btn-ghost">Випадковий бургер</button>
+      </div>
+    </form>
+
+    <section class="result" aria-labelledby="result-title">
+      <h2 id="result-title">Твій бургер</h2>
+
+      <div id="stage" class="stage" data-state="idle">
+        <p class="stage-idle">Склади бургер і натисни «Згенерувати бургер».</p>
+
+        <div class="stage-loading" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          <p>Бургер на грилі. Зазвичай це займає 10–20 секунд.</p>
+        </div>
+
+        <img id="burger-img" class="stage-img" alt="" width="768" height="768">
+
+        <div class="stage-error" role="alert">
+          <p>Не вдалося отримати зображення. Сервіс може бути перевантажений.</p>
+          <button type="button" id="retry" class="btn btn-ghost">Спробувати ще раз</button>
+        </div>
+      </div>
+
+      <div class="summary">
+        <h3>У бургері</h3>
+        <p id="summary" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Зображення створює <a href="https://pollinations.ai" target="_blank" rel="noopener">Pollinations.ai</a>
+  </footer>
+
+  <script src="ingredients.js"></script>
+  <script src="script.js"></script>
+</body>
 </html>
